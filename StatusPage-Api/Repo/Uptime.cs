@@ -1,0 +1,1 @@
+namespace statuspage.Domain;

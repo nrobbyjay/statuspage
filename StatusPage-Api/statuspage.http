@@ -1,0 +1,14 @@
+@statuspage_HostAddress = http://localhost:8000
+
+GET {{statuspage_HostAddress}}/status
+
+POST {{statuspage_HostAddress}}/service/add
+GET {{statuspage_HostAddress}}/services
+
+POST {{statuspage_HostAddress}}/event/add
+GET {{statuspage_HostAddress}}/events
+
+POST {{statuspage_HostAddress}}/report/add
+
+
+###

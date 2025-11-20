@@ -5,11 +5,12 @@ using statuspage.Mapper;
 using statuspage.Domain;
 
 using FluentValidation;
+using System.Reflection;
 
 
 var builder = WebApplication.CreateBuilder(args);
 
-builder.Services.AddValidatorsFromAssemblyContaining<rqServiceValidation>();
+builder.Services.AddValidatorsFromAssembly(Assembly.GetExecutingAssembly());
 builder.Services.AddSingleton<Service>();
 builder.Services.AddSingleton<Events>();
 builder.Services.AddSingleton<Reports>();
@@ -22,6 +23,9 @@ app.MapGet("/status", () =>
 });
 
 app.MapGet("/services", (Service svc) => Results.Ok(svc.services.Select(s => s.ToResponse())));
+app.MapGet("/events", (Events _events) => Results.Ok(_events.events.Select(e => e.ToResponse())));
+app.MapGet("/reports", (Reports _report) => Results.Ok(_report.reports.Select(e => e.ToResponse())));
+
 
 app.MapPost("/service/add", async (rqService rq, IValidator<rqService> validator, Service service) =>
 {
@@ -51,8 +55,6 @@ app.MapPost("/event/add", async (rqEvent rq, IValidator<rqEvent> validator, Serv
     return Results.Ok("Event Added!");
 });
 
-app.MapGet("/events", (Events _events) => Results.Ok(_events.events.Select(e => e.ToResponse())));
 
-app.MapGet("/reports", (Reports _report) => Results.Ok(_report.reports.Select(e => e.ToResponse())));
 
 app.Run();
